@@ -1,8 +1,15 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Login.css';
 
 function Login(){
-    return (
+  const navigate = useNavigate();
+  
+  const handleBackToHome = () => {
+    navigate('/');
+  };
+
+  return (
     <div className="login-wrapper">
       <div className="login-card">
         <img src="/logo.jpg" alt="BeeBright Logo" className="logo" />
@@ -26,8 +33,18 @@ function Login(){
           <button className="login-btn">Log In</button>
 
           <p className="signup-text">
-            Don’t have an account? <a href="#">Sign Up</a>
+            Don't have an account? <a href="#">Sign Up</a>
           </p>
+          
+          {/* Add a back button */}
+          <button 
+            type="button" 
+            className="login-btn" 
+            style={{marginTop: '10px', backgroundColor: '#6b7280'}}
+            onClick={handleBackToHome}
+          >
+            Back to Home
+          </button>
         </form>
       </div>
     </div>
