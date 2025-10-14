@@ -1,12 +1,17 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Login.css';
 
-function Login(){
+function Login() {
   const navigate = useNavigate();
-  
+
   const handleBackToHome = () => {
     navigate('/');
+  };
+
+  // 👇 this will navigate straight to the dashboard
+  const handleLogin = (e) => {
+    e.preventDefault(); // prevent page reload
+    navigate('/dashboard');
   };
 
   return (
@@ -19,7 +24,7 @@ function Login(){
           <button>Register</button>
         </div>
 
-        <form className="login-form">
+        <form className="login-form" onSubmit={handleLogin}>
           <div className="input-group">
             <label>Email</label>
             <input type="email" placeholder="Enter your email" />
@@ -30,17 +35,20 @@ function Login(){
             <input type="password" placeholder="Enter your password" />
           </div>
 
-          <button className="login-btn">Log In</button>
+          {/* ✅ This button now goes directly to dashboard */}
+          <button type="submit" className="login-btn">
+            Log In
+          </button>
 
           <p className="signup-text">
             Don't have an account? <a href="#">Sign Up</a>
           </p>
-          
-          {/* Add a back button */}
-          <button 
-            type="button" 
-            className="login-btn" 
-            style={{marginTop: '10px', backgroundColor: '#6b7280'}}
+
+          {/* Back to home */}
+          <button
+            type="button"
+            className="login-btn"
+            style={{ marginTop: '10px', backgroundColor: '#6b7280' }}
             onClick={handleBackToHome}
           >
             Back to Home
