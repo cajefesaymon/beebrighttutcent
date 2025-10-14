@@ -1,8 +1,8 @@
 import React from "react";
 import { Routes, Route, NavLink, useNavigate, useLocation } from "react-router-dom";
-import Dashboard from "./pages/Dashboard.jsx";
-import Home from "./pages/Home.jsx";
-import Login from "./pages/Login.jsx"; // ✅ add this
+import Dashboard from "./Pages/Dashboard.jsx";
+import Home from "./Pages/Home.jsx";
+import Login from "./Pages/Login.jsx"; // ✅ add this
 
 export default function App() {
   const location = useLocation();

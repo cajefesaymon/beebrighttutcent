@@ -8,9 +8,9 @@ function Login() {
     navigate('/');
   };
 
-  // 👇 this will navigate straight to the dashboard
+  
   const handleLogin = (e) => {
-    e.preventDefault(); // prevent page reload
+    e.preventDefault(); 
     navigate('/dashboard');
   };
 
@@ -47,7 +47,7 @@ function Login() {
           {/* Back to home */}
           <button
             type="button"
-            className="login-btn"
+            className="login-btn "
             style={{ marginTop: '10px', backgroundColor: '#6b7280' }}
             onClick={handleBackToHome}
           >
