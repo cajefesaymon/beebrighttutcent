@@ -1,53 +1,51 @@
 .login-wrapper {
   display: flex;
-  justify-content: center;  
-  align-items: center;      
-  height: 100vh;            
-  width: 100vw;             
-  background-color: #f6f6f6;
-  box-sizing: border-box;   
-  margin: 0;                
-  padding: 0;               
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f8f8f8;
 }
-
 
 .login-card {
-  background: #fff;
-  border-radius: 15px;
-  padding: 40px;
-  width: 400px;
-  max-width: 90%;           
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  padding: 50px 60px;
+  width: 420px; 
   text-align: center;
+  transition: all 0.3s ease;
 }
-
 
 .logo {
-  width: 120px;
-  margin-bottom: 20px;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 20px;
 }
+
+
 
 .button-group {
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 25px;
+  justify-content: space-between;
+  margin-bottom: 20px;
 }
 
 .button-group button {
   flex: 1;
-  padding: 10px;
-  border: 2px solid #f4b400;
-  border-radius: 8px;
-  background: #f4b400;
-  color: white;
-  cursor: pointer;
+  margin: 0 5px;
+  background-color: #ffc107;
+  border: none;
+  padding: 10px 0;
   font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 .button-group .active {
-  background: #f4b400;
-  color: white;
+  background-color: #ffb300;
 }
 
 .input-group {
@@ -55,26 +53,24 @@
   margin-bottom: 15px;
 }
 
-.input-group input {
-  width: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  margin-top: 5px;
-}
-
 .login-btn {
-  background: #f4b400;
-  border: none;
   width: 100%;
-  padding: 12px;
-  border-radius: 8px;
+  background-color: #ffb300;
+  color: black;
+  border: none;
+  padding: 10px 0;
+  border-radius: 6px;
   font-weight: bold;
-  color: white;
-  margin-top: 10px;
+  cursor: pointer;
 }
 
 .signup-text {
   margin-top: 15px;
   font-size: 14px;
+}
+
+.signup-text a {
+  color: #ffb300;
+  font-weight: bold;
+  text-decoration: none;
 }

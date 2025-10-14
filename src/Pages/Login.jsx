@@ -1,51 +1,64 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './Login.css';
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import "./Login.css";
 
-function Login(){
+function Login() {
   const navigate = useNavigate();
-  
-  const handleBackToHome = () => {
-    navigate('/');
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = () => {
+    if (email && password) {
+      alert("Login successful!");
+      navigate("/home");
+    } else {
+      alert("Please fill in all fields!");
+    }
   };
 
   return (
     <div className="login-wrapper">
       <div className="login-card">
-        <img src="/logo.jpg" alt="BeeBright Logo" className="logo" />
+        <div className="logo-container">
+          <img src="/logo.jpg" alt="BeeBright Logo" className="logo" />
+        </div>
 
         <div className="button-group">
           <button className="active">Login</button>
-          <button>Register</button>
+          <button onClick={() => navigate("/signup")}>Signup</button>
         </div>
 
-        <form className="login-form">
-          <div className="input-group">
-            <label>Email</label>
-            <input type="email" placeholder="Enter your email" />
-          </div>
+        <div className="input-group">
+          <label>Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
 
-          <div className="input-group">
-            <label>Password</label>
-            <input type="password" placeholder="Enter your password" />
-          </div>
+        <div className="input-group">
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-          <button className="login-btn">Log In</button>
+        <button className="login-btn" onClick={handleLogin}>
+          Log In
+        </button>
 
-          <p className="signup-text">
-            Don't have an account? <a href="#">Sign Up</a>
-          </p>
-          
-          {/* Add a back button */}
-          <button 
-            type="button" 
-            className="login-btn" 
-            style={{marginTop: '10px', backgroundColor: '#6b7280'}}
-            onClick={handleBackToHome}
-          >
-            Back to Home
-          </button>
-        </form>
+        <p className="signup-text">
+          Don’t have an account?{" "}
+          <a href="#" onClick={() => navigate("/signup")}>
+            Sign Up
+          </a>
+        </p>
       </div>
     </div>
   );
